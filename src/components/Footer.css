@@ -57,15 +57,17 @@
   height: 1.25rem;
 }
 
-.footer__badge {
+.footer__partner {
   display: flex;
-  justify-content: center;
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
 }
 
-.footer__badge img {
-  width: 156px;
-  height: 54px;
+.footer__partner-logo {
+  width: 250px;
+  height: auto;
 }
 
 .footer__newsletter {

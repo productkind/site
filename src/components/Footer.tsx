@@ -138,17 +138,13 @@ export const Footer = () => (
         ))}
       </div>
 
-      <div className="footer__badge">
-        <a
-          target="_blank"
-          href="https://betalist.com/startups/little-parrot?utm_campaign=badge-little-parrot&utm_medium=badge&utm_source=badge-featured"
-          rel="noopener noreferrer"
-        >
+      <div className="footer__partner">
+        <p className="footer__muted footer__small">Partner of</p>
+        <a href="https://elevenlabs.io/startup-grants" target="_blank" rel="noopener noreferrer">
           <img
-            alt="productkind - Technical skills for product managers and founders | BetaList"
-            width="156"
-            height="54"
-            src="https://betalist.com/badges/featured?id=127882&theme=gray"
+            className="footer__partner-logo"
+            src="https://eleven-public-cdn.elevenlabs.io/payloadcms/cy7rxce8uki-IIElevenLabsGrants%201.webp"
+            alt="ElevenLabs"
           />
         </a>
       </div>
