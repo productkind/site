@@ -1,0 +1,60 @@
+.about {
+  max-width: 56rem;
+  padding-block: 3rem;
+}
+
+.about__section--intro {
+  margin-bottom: 4rem;
+}
+
+.about__title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  margin-bottom: 2rem;
+}
+
+.about__subtitle {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .about__title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  .about__subtitle {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+.about__lead {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.about__figure {
+  margin-bottom: 2.5rem;
+}
+
+.about__photo {
+  width: 100%;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  line-height: 1.625;
+}
+
+.about__link:hover {
+  text-decoration: underline;
+}

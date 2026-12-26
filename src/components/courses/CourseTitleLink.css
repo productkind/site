@@ -1,0 +1,19 @@
+.course-title-link {
+  text-underline-offset: 4px;
+}
+
+.course-title-link:hover {
+  text-decoration: underline;
+}
+
+.course-title-link__tail {
+  white-space: nowrap;
+}
+
+.course-title-link__arrow {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.5rem;
+  vertical-align: -0.15em;
+}

@@ -1,0 +1,102 @@
+.learner-card {
+  padding: 1.5rem;
+  gap: 1rem;
+}
+
+.learner-card--feedback {
+  display: grid;
+  align-content: start;
+}
+
+.learner-card--post {
+  display: flex;
+  flex-direction: column;
+}
+
+.learner-card__person {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.learner-card__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid var(--color-foreground);
+  background: var(--color-quote-highlight);
+  font-weight: 700;
+}
+
+.learner-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.learner-card__avatar svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.learner-card__who {
+  min-width: 0;
+}
+
+.learner-card__name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.learner-card__role {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.learner-card__excerpt {
+  line-height: 1.625;
+}
+
+.learner-card__mark {
+  color: var(--color-foreground);
+  background-color: var(--color-quote-highlight);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.learner-card__title {
+  font-size: 1.125rem;
+  line-height: 1.375;
+}
+
+.learner-card__translated {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-muted-foreground);
+}
+
+.learner-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: auto;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.learner-card__link:hover {
+  text-decoration: none;
+}
+
+.learner-card__link svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}

@@ -1,0 +1,44 @@
+/* Pieces the home page and the course page share. */
+
+.course-eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted-foreground);
+}
+
+.course-card {
+  border: 2px solid var(--color-foreground);
+  background: var(--color-white);
+  box-shadow: var(--shadow-rect);
+}
+
+.course-link {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* The highlighter stroke behind the first line of a hero title. */
+.course-highlight {
+  background-image: var(--gradient-brand);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 0.9em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.course-check {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--color-check);
+}
+
+.course-muted {
+  color: var(--color-muted-foreground);
+}

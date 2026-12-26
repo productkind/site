@@ -1,0 +1,176 @@
+.course-facts {
+  border-block: 1px solid hsl(245 7% 3% / 0.2);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.course-facts__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem 0;
+}
+
+.course-facts__row + .course-facts__row {
+  border-top: 1px solid hsl(245 7% 3% / 0.2);
+}
+
+.course-facts__value {
+  text-align: right;
+  font-weight: 500;
+}
+
+.course-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.course-offer__prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+}
+
+.course-offer__price {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+}
+
+.course-offer__full-price {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--color-muted-foreground);
+}
+
+.course-offer__note {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-muted-foreground);
+}
+
+.course-offer__actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.course-offer__button {
+  width: 100%;
+}
+
+.course-offer__refund-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.course-offer__refund {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+
+.course-offer__refund svg {
+  margin-top: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .course-facts {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .course-offer__price {
+    font-size: 3rem;
+    line-height: 1;
+  }
+
+  .course-offer__note {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .course-offer__button {
+    width: auto;
+  }
+}
+
+.sticky-buy-bar__spacer {
+  height: 5rem;
+}
+
+.sticky-buy-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  border-top: 2px solid var(--color-foreground);
+  background: var(--color-white);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 -4px 2px rgba(8, 8, 9, 0.15);
+}
+
+.sticky-buy-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sticky-buy-bar__text {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.sticky-buy-bar__price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sticky-buy-bar__step {
+  display: none;
+}
+
+.sticky-buy-bar__deadline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-muted-foreground);
+}
+
+.sticky-buy-bar__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sticky-buy-bar__secondary {
+  display: none;
+}
+
+.sticky-buy-bar__button {
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .sticky-buy-bar__step,
+  .sticky-buy-bar__secondary {
+    display: inline;
+  }
+}

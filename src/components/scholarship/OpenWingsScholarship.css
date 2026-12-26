@@ -1,0 +1,262 @@
+.scholarship__hero {
+  background: var(--color-white);
+}
+
+.scholarship__hero-inner {
+  max-width: 48rem;
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+
+.scholarship__eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--color-muted-foreground);
+  margin-bottom: 1rem;
+}
+
+.scholarship__title {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.scholarship__highlight {
+  background-image: var(--gradient-brand);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 0.9em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.scholarship__lead {
+  font-size: 1.125rem;
+  line-height: 1.625;
+  margin-bottom: 2rem;
+}
+
+.scholarship__hint {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  margin-top: 1rem;
+}
+
+.scholarship__band {
+  background-image: var(--gradient-brand-bg);
+  padding-block: 3rem;
+}
+
+.scholarship__columns {
+  max-width: 64rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.scholarship__card {
+  background: var(--color-white);
+  border: 2px solid var(--color-foreground);
+  box-shadow: var(--shadow-rect);
+  padding: 1.5rem;
+}
+
+.scholarship__card-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.scholarship__card-intro {
+  margin-bottom: 1rem;
+}
+
+.scholarship__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.scholarship__group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.scholarship__check {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--color-foreground);
+}
+
+.scholarship__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.scholarship__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.scholarship__step-number {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: var(--gradient-brand);
+  border: 2px solid var(--color-foreground);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.scholarship__step-title {
+  font-weight: 600;
+}
+
+.scholarship__step-body {
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.scholarship__included {
+  background: var(--color-white);
+  padding-block: 3rem;
+}
+
+.scholarship__included-inner {
+  max-width: 64rem;
+}
+
+.scholarship__included-heading {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+}
+
+.scholarship__section-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.scholarship__section-lead {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.scholarship__included-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.scholarship__included-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--color-white);
+  border: 2px solid var(--color-foreground);
+  box-shadow: var(--shadow-rect);
+  padding: 1.25rem;
+}
+
+.scholarship__included-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: var(--gradient-brand);
+  border: 2px solid var(--color-foreground);
+}
+
+.scholarship__included-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.scholarship__included-text {
+  line-height: 1.625;
+}
+
+.scholarship__closing-inner {
+  max-width: 42rem;
+}
+
+.scholarship__closing {
+  text-align: center;
+}
+
+.scholarship__closing-text {
+  margin-bottom: 1.5rem;
+  line-height: 1.625;
+}
+
+.scholarship__email {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.scholarship__email:hover {
+  opacity: 0.8;
+}
+
+@media (min-width: 640px) {
+  .scholarship__hero-inner {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .scholarship__title {
+    font-size: 3rem;
+  }
+
+  .scholarship__lead {
+    font-size: 1.25rem;
+  }
+
+  .scholarship__band,
+  .scholarship__included {
+    padding-block: 4rem;
+  }
+
+  .scholarship__card {
+    padding: 2rem;
+  }
+
+  .scholarship__closing {
+    padding: 2.5rem;
+  }
+
+  .scholarship__card-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .scholarship__section-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .scholarship__included-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .scholarship__columns {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}

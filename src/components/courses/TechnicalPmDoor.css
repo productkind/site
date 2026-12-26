@@ -1,0 +1,85 @@
+.technical-pm-door {
+  background: var(--color-white);
+  border: 2px solid var(--color-foreground);
+  box-shadow: var(--shadow-rect);
+  scroll-margin-top: 6rem;
+}
+
+.technical-pm-door__header {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-image: var(--gradient-brand-bg);
+  border-bottom: 2px solid var(--color-foreground);
+}
+
+.technical-pm-door__badge {
+  justify-self: start;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--color-foreground);
+  background: hsl(245 100% 97%);
+}
+
+.technical-pm-door__title {
+  font-size: 1.25rem;
+  line-height: 1.375;
+}
+
+@media (min-width: 640px) {
+  .technical-pm-door__title {
+    font-size: 1.5rem;
+  }
+}
+
+.technical-pm-door__text {
+  max-width: 42rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.technical-pm-door__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.technical-pm-door__body {
+  padding: 1rem 1.25rem;
+}
+
+.technical-pm-door__label {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted-foreground);
+}
+
+.technical-pm-door__outcomes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.technical-pm-door__outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.technical-pm-door__check {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--color-check);
+}
