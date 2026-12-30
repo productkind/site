@@ -42,6 +42,59 @@
   margin-bottom: 2rem;
 }
 
+.home-hero__app {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  border: 2px solid var(--color-foreground);
+  background: var(--gradient-brand-bg);
+}
+
+.home-hero__app-label {
+  margin-bottom: 0.75rem;
+}
+
+.home-hero__features {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .home-hero__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-hero__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  line-height: 1.375;
+}
+
+.home-hero__feature-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--color-foreground);
+  background-image: var(--gradient-brand);
+}
+
+.home-hero__feature-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.home-hero__app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .home-hero__outcomes-label {
   margin-bottom: 0.75rem;
 }
@@ -59,8 +112,41 @@
   line-height: 1.5rem;
 }
 
-.home-hero__facts {
-  margin-bottom: 2rem;
+.home-hero__demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.home-hero__demo-note {
+  max-width: 20rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-muted-foreground);
+}
+
+.home-hero__offer {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border: 2px solid var(--color-foreground);
+  box-shadow: var(--shadow-rect);
+  background: var(--color-white);
+}
+
+.home-hero__offer-label {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .home-hero__offer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    padding: 2rem;
+  }
 }
 
 .home-hero__course-link {
@@ -105,13 +191,9 @@
 
 @media (min-width: 1024px) {
   .home-hero__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
     gap: 4rem;
-  }
-
-  .home-hero__aside {
-    padding-top: 2.5rem;
   }
 
   .home-hero__feedback-grid {

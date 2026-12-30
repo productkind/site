@@ -40,7 +40,7 @@ interface CourseBuyButtonProps {
   className?: string
 }
 
-/** "Enrol for €590", into the Little Parrot checkout. */
+/** "Enrol for €590", into the app checkout. */
 export const CourseBuyButton = ({
   verb = 'Enrol',
   size = 'lg',

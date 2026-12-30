@@ -11,6 +11,10 @@ import { EmployerEmailLink } from '@/components/course/EmployerEmailDialog'
 import { FeedbackCard, PostCard } from '@/components/course/LearnerCards'
 import '@/components/course/shared.css'
 import { TeacherCards } from '@/components/course/TeacherCards'
+import { CoursePlayer } from '@/components/demo/CoursePlayer'
+import { PhoneFrame } from '@/components/demo/PhoneFrame'
+import { PLATFORM_FEATURES } from '@/components/demo/platformFeatures'
+import { PlatformSection } from '@/components/demo/PlatformSection'
 import { FAQSection } from '@/components/FAQSection'
 import { Footer } from '@/components/Footer'
 import { Navbar } from '@/components/Navbar'
@@ -33,6 +37,7 @@ import {
   WEEKS,
 } from '@/content/technicalPmCourse'
 import { TECHNICAL_PM_OUTCOMES } from '@/content/technicalPmOutcomes'
+import { appUrl } from '@/lib/app'
 
 import { Brain, CheckCircle, DoorOpen, Hand, Heart } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -96,18 +101,21 @@ const Index = () => {
     <div className="page">
       <SEO
         title="Understand the Software Behind Your Product | productkind"
-        description="A three-week cohort-based course for product managers without an engineering background: run a real product, ship a fix, test an API and use AI agents."
+        description="productkind is a hands-on learning platform for product managers: run a real product, ship a fix, test an API and work with AI agents, step by step in the app."
         path="/"
         jsonLd={faqJsonLd}
       />
       <Navbar />
 
       <main>
-        {/* Hero: the promise and the outcomes on the left, the facts and the offer on the right */}
+        {/* Hero: the promise on the left, the platform running in a phone on the right,
+            then the course facts and the offer */}
         <section className="container home-hero">
           <div className="home-hero__grid">
             <div className="home-hero__copy">
-              <p className="home-hero__kicker">Cohort-based course for product managers</p>
+              <p className="home-hero__kicker">
+                The hands-on learning platform for product managers
+              </p>
               <h1 className="home-hero__title">
                 <span className="course-highlight">
                   Understand the software behind your product,
@@ -115,11 +123,31 @@ const Index = () => {
                 <span className="home-hero__title-rest">without becoming an engineer</span>
               </h1>
               <p className="home-hero__lead">
-                You know what your product does, but not yet how it works. In this hands-on course
-                you run a real web app in a development environment on your laptop, and in every
-                module a colleague brings you a new case to crack. You’ll build the technical
-                judgement to speak with confidence and spot risk early.
+                productkind is where product managers learn by doing. Every module runs a real web
+                app in your own development environment, a colleague brings you a case to crack, and
+                the platform takes you through it step by step, with tasks, quizzes and AI agent
+                exercises. You’ll build the technical judgement to speak with confidence and spot
+                risk early.
               </p>
+              <div className="home-hero__app">
+                <p className="course-eyebrow home-hero__app-label">Inside the app</p>
+                <ul className="home-hero__features">
+                  {PLATFORM_FEATURES.map(({ Icon, short }) => (
+                    <li key={short} className="home-hero__feature">
+                      <span className="home-hero__feature-icon" aria-hidden="true">
+                        <Icon />
+                      </span>
+                      {short}
+                    </li>
+                  ))}
+                </ul>
+                <div className="home-hero__app-actions">
+                  <ButtonLink to={appUrl('/auth?mode=signup')}>Open the app</ButtonLink>
+                  <ButtonLink to="/demo" variant="outline">
+                    Try the demo
+                  </ButtonLink>
+                </div>
+              </div>
               <p className="course-eyebrow home-hero__outcomes-label">What you’ll be able to do</p>
               <div className="home-hero__outcomes">
                 {TECHNICAL_PM_OUTCOMES.map((bullet) => (
@@ -130,8 +158,27 @@ const Index = () => {
                 ))}
               </div>
             </div>
-            <div className="home-hero__aside">
-              <CourseFacts facts={FACTS} className="home-hero__facts" />
+            <div className="home-hero__demo">
+              <PhoneFrame>
+                <CoursePlayer variant="phone" />
+              </PhoneFrame>
+              <p className="home-hero__demo-note">
+                Try it: a lab from the course, working right here.{' '}
+                <Link to="/demo" className="course-link">
+                  Open it full screen
+                </Link>
+              </p>
+            </div>
+          </div>
+
+          <div className="home-hero__offer">
+            <div>
+              <p className="course-eyebrow home-hero__offer-label">
+                Our first course · Cohort-based
+              </p>
+              <CourseFacts facts={FACTS} />
+            </div>
+            <div>
               <div ref={offerRef}>
                 <CourseOfferRow refund={REFUND_LINE} secondary={<EmployerEmailLink />} />
               </div>
@@ -154,6 +201,9 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        {/* What the platform does */}
+        <PlatformSection />
 
         {/* The course in brief */}
         <section className="home-section">

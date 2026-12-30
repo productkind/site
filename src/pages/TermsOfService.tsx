@@ -1,7 +1,7 @@
 import './Legal.css'
 
 import { SEO } from '@/components/SEO'
-import { CONTACT_EMAIL } from '@/lib/littleParrot'
+import { CONTACT_EMAIL } from '@/lib/app'
 
 import { Link } from 'react-router-dom'
 

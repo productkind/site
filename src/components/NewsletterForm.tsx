@@ -1,7 +1,7 @@
 import './NewsletterForm.css'
 
 import { Button } from '@/components/ui/Button'
-import { littleParrotUrl } from '@/lib/littleParrot'
+import { appUrl } from '@/lib/app'
 
 import type { FormEvent } from 'react'
 
@@ -18,7 +18,7 @@ export const NewsletterForm = ({
 }) => {
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
-    window.location.href = littleParrotUrl('/newsletter')
+    window.location.href = appUrl('/newsletter')
   }
 
   return (

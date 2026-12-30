@@ -1,5 +1,5 @@
 import { PAGE_PATH, PRICE_FOUNDING, TECHNICAL_PM_SLUG } from '@/content/technicalPmCourse'
-import { littleParrotUrl } from '@/lib/littleParrot'
+import { appUrl } from '@/lib/app'
 
 /** The technical PM course as the courses and pricing pages list it. */
 export const TECHNICAL_PM = {
@@ -11,8 +11,8 @@ export const TECHNICAL_PM = {
   priceLine:
     '€590 founding price until enrolment closes on 15 January. €800 from the second cohort. Prices include VAT.',
   enrolLabel: `Enrol · ${PRICE_FOUNDING}`,
-  /** Checkout needs the real app, so enrolling happens on Little Parrot. */
-  checkoutUrl: littleParrotUrl(
+  /** Checkout needs the real app, so enrolling happens in the app. */
+  checkoutUrl: appUrl(
     `/journey-checkout?${new URLSearchParams({ journey: TECHNICAL_PM_SLUG, returnTo: PAGE_PATH })}`,
   ),
 }

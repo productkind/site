@@ -1,7 +1,7 @@
 import './OpenWingsScholarship.css'
 
 import { ButtonLink } from '@/components/ui/Button'
-import { CONTACT_EMAIL } from '@/lib/littleParrot'
+import { CONTACT_EMAIL } from '@/lib/app'
 
 import { Award, BookOpen, Check, Users, Wrench } from 'lucide-react'
 

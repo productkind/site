@@ -1,0 +1,45 @@
+.browser-frame {
+  border: 2px solid var(--color-foreground);
+  box-shadow: var(--shadow-rect-lift);
+  background: var(--color-white);
+  /* clip, not hidden, so the player's sticky footer still sticks. */
+  overflow: clip;
+}
+
+.browser-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+  border-bottom: 2px solid var(--color-foreground);
+  background: var(--gray-50);
+}
+
+.browser-frame__dots {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.browser-frame__dots span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-foreground);
+  border-radius: 9999px;
+  background: var(--color-white);
+}
+
+.browser-frame__dots span:first-child {
+  background: var(--color-secondary-accent);
+}
+
+.browser-frame__url {
+  flex: 1;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 0.125rem 0.75rem;
+  border: 1px solid var(--gray-200);
+  background: var(--color-white);
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+  text-align: center;
+}

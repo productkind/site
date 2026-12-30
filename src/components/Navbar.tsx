@@ -1,20 +1,21 @@
 import './Navbar.css'
 
 import { ButtonLink } from '@/components/ui/Button'
-import { littleParrotUrl } from '@/lib/littleParrot'
+import { appUrl } from '@/lib/app'
 
 import { LogIn, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 const navItems = [
+  { label: 'Demo', path: '/demo' },
   { label: 'Courses', path: '/courses' },
   { label: 'Pricing', path: '/pricing' },
   { label: 'Newsletter', path: '/newsletter' },
   { label: 'About', path: '/about' },
 ]
 
-const SIGN_IN_URL = littleParrotUrl('/auth?mode=signin')
+const SIGN_IN_URL = appUrl('/auth?mode=signin')
 
 const NavLink = ({
   path,

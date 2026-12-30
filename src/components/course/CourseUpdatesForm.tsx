@@ -1,7 +1,7 @@
 import './CourseUpdatesForm.css'
 
 import { Button } from '@/components/ui/Button'
-import { littleParrotUrl } from '@/lib/littleParrot'
+import { appUrl } from '@/lib/app'
 
 import { ArrowRight } from 'lucide-react'
 import type { FormEvent } from 'react'
@@ -18,7 +18,7 @@ interface CourseUpdatesFormProps {
 
 /**
  * One email field for the reader who isn't ready to buy. Looks real, but
- * sign-ups happen on Little Parrot: submitting opens the course page there.
+ * sign-ups happen in the app: submitting opens the course page there.
  */
 export const CourseUpdatesForm = ({
   from,
@@ -30,7 +30,7 @@ export const CourseUpdatesForm = ({
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    window.location.href = littleParrotUrl('/courses/technical-foundations-for-product-managers')
+    window.location.href = appUrl('/courses/technical-foundations-for-product-managers')
   }
 
   return (

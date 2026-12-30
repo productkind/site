@@ -41,7 +41,7 @@ import {
   WEEKS,
   WHY,
 } from '@/content/technicalPmCourse'
-import { CONTACT_EMAIL } from '@/lib/littleParrot'
+import { CONTACT_EMAIL } from '@/lib/app'
 
 import { Award, Bot, CheckCircle, Laptop, ShieldCheck, Video } from 'lucide-react'
 import { useRef } from 'react'

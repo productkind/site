@@ -1,6 +1,7 @@
 import { Layout } from '@/components/Layout'
 import About from '@/pages/About'
 import Courses from '@/pages/Courses'
+import Demo from '@/pages/Demo'
 import Index from '@/pages/Index'
 import Newsletter from '@/pages/Newsletter'
 import NotFound from '@/pages/NotFound'
@@ -23,6 +24,7 @@ export const routes: RouteRecord[] = [
         path: 'courses/technical-foundations-for-product-managers',
         element: <TechnicalPmCourse />,
       },
+      { path: 'demo', element: <Demo /> },
       { path: 'pricing', element: <Pricing /> },
       { path: 'about', element: <About /> },
       { path: 'newsletter', element: <Newsletter /> },

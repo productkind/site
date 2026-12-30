@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/components/FAQSection'
-import { CONTACT_EMAIL } from '@/lib/littleParrot'
+import { CONTACT_EMAIL } from '@/lib/app'
 
 /** The brand FAQ items that matter to the cohort buyer, in the order they ask them. */
 export const homeFaq: (FaqItem & { text: string })[] = [

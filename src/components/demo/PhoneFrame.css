@@ -1,0 +1,166 @@
+/* Every measurement is a fraction of --phone-w, so the frame keeps its
+   proportions at any size. */
+
+.phone-frame {
+  position: relative;
+  flex: none;
+  width: var(--phone-w);
+  /* A fixed height, not aspect-ratio: aspect-ratio lets tall content stretch
+     the phone. */
+  height: calc(var(--phone-w) * 852 / 393);
+  padding: calc(var(--phone-w) * 0.034);
+  border-radius: calc(var(--phone-w) * 0.142);
+  background: linear-gradient(
+    148deg,
+    #6e6e78 0%,
+    #2c2c31 16%,
+    #8b8b95 38%,
+    #26262b 58%,
+    #5b5b65 78%,
+    #2f2f35 100%
+  );
+  box-shadow:
+    0 24px 48px rgba(8, 8, 9, 0.3),
+    0 6px 14px rgba(8, 8, 9, 0.18);
+}
+
+.phone-frame__button {
+  position: absolute;
+  width: calc(var(--phone-w) * 0.011);
+  border-radius: calc(var(--phone-w) * 0.006);
+  background: linear-gradient(180deg, #33333a, #74747e);
+}
+
+.phone-frame__button--volume {
+  left: calc(var(--phone-w) * -0.009);
+  top: 24%;
+  height: 13%;
+}
+
+.phone-frame__button--power {
+  right: calc(var(--phone-w) * -0.009);
+  top: 26%;
+  height: 9%;
+}
+
+.phone-frame__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-white);
+  border-radius: calc(var(--phone-w) * 0.108);
+  box-shadow: 0 0 0 calc(var(--phone-w) * 0.016) #0a0a0c;
+}
+
+/* The status bar takes its own strip, so the page starts below it. */
+.phone-frame__status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--phone-w) * 0.137);
+  padding: calc(var(--phone-w) * 0.022) calc(var(--phone-w) * 0.075) 0;
+  color: #08080f;
+  font-weight: 600;
+}
+
+.phone-frame__clock {
+  font-size: calc(var(--phone-w) * 0.043);
+  letter-spacing: 0.01em;
+}
+
+.phone-frame__icons {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--phone-w) * 0.016);
+}
+
+.phone-frame__signal {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--phone-w) * 0.005);
+}
+
+.phone-frame__signal span {
+  width: calc(var(--phone-w) * 0.009);
+  border-radius: calc(var(--phone-w) * 0.003);
+  background: currentColor;
+}
+
+.phone-frame__signal span:nth-child(1) {
+  height: calc(var(--phone-w) * 0.012);
+}
+.phone-frame__signal span:nth-child(2) {
+  height: calc(var(--phone-w) * 0.019);
+}
+.phone-frame__signal span:nth-child(3) {
+  height: calc(var(--phone-w) * 0.026);
+}
+.phone-frame__signal span:nth-child(4) {
+  height: calc(var(--phone-w) * 0.033);
+}
+
+.phone-frame__wifi {
+  width: calc(var(--phone-w) * 0.042);
+  height: auto;
+  fill: currentColor;
+}
+
+.phone-frame__battery {
+  position: relative;
+  width: calc(var(--phone-w) * 0.062);
+  height: calc(var(--phone-w) * 0.031);
+  border: calc(var(--phone-w) * 0.004) solid currentColor;
+  border-radius: calc(var(--phone-w) * 0.01);
+  opacity: 0.95;
+}
+
+.phone-frame__battery span {
+  position: absolute;
+  inset: calc(var(--phone-w) * 0.004);
+  right: 30%;
+  border-radius: calc(var(--phone-w) * 0.004);
+  background: currentColor;
+}
+
+.phone-frame__island {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--phone-w) * 0.028);
+  left: 50%;
+  width: calc(var(--phone-w) * 0.31);
+  height: calc(var(--phone-w) * 0.094);
+  border-radius: 9999px;
+  background: #08080a;
+  transform: translateX(-50%);
+}
+
+.phone-frame__content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The page inside fills the screen and scrolls on its own. */
+.phone-frame__content > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.phone-frame__home {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--phone-w) * 0.02);
+  left: 50%;
+  width: 35%;
+  height: calc(var(--phone-w) * 0.013);
+  border-radius: 9999px;
+  background: #08080f;
+  opacity: 0.85;
+  transform: translateX(-50%);
+}

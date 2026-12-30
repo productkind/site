@@ -1,7 +1,7 @@
 import type { FaqItem } from '@/components/FAQSection'
 import { KINGA, TAMAS, withBioNote } from '@/content/teachers'
 import { TECHNICAL_PM_OUTCOMES } from '@/content/technicalPmOutcomes'
-import { littleParrotUrl } from '@/lib/littleParrot'
+import { appUrl } from '@/lib/app'
 
 /**
  * Everything the tech PM course page and the homepage say about the course:
@@ -465,7 +465,7 @@ export const SEO_DESCRIPTION =
 export const PRICE_STEP_LABEL = 'Founding cohort'
 export const PRICE_DEADLINE = ENROLMENT_CLOSES
 
-/** Checkout needs the real app, so it opens on Little Parrot. */
-export const CHECKOUT_URL = littleParrotUrl(
+/** Checkout needs the real app, so it opens in the app. */
+export const CHECKOUT_URL = appUrl(
   `/journey-checkout?${new URLSearchParams({ journey: TECHNICAL_PM_SLUG, returnTo: PAGE_PATH })}`,
 )

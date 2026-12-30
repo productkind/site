@@ -1,0 +1,597 @@
+/* The app's course player: a white bar with progress, a dark stage, and a
+   step card with a gradient header. */
+
+.player {
+  /* The layout follows the player's own width, so it fits a phone screen on
+     a desktop page too. */
+  container-type: inline-size;
+  /* Clears the sticky navbar when the player scrolls back into view. */
+  scroll-margin-top: calc(var(--navbar-height) + 3rem);
+  background: var(--color-footer);
+  font-family: var(--font-body);
+  color: var(--color-foreground);
+}
+
+.player__header {
+  background: var(--color-white);
+  box-shadow: var(--shadow-rect-dark);
+  line-height: 1.625;
+}
+
+.player__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.player__back {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player__back svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.player__lab {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player__count {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@container (min-width: 768px) {
+  .player__lab {
+    display: block;
+  }
+}
+
+.player__progress {
+  height: 0.5rem;
+  background: var(--gray-200);
+}
+
+.player__progress-fill {
+  height: 100%;
+  background-image: var(--gradient-brand);
+  transition: width 300ms;
+}
+
+.player__stage {
+  padding: 4rem 1rem;
+}
+
+.player__card {
+  max-width: 42rem;
+  margin: 0 auto;
+  background: var(--color-white);
+  box-shadow: var(--shadow-rect-dark);
+  /* clip, not hidden: hidden would make the card a scroll container and stop
+     the footer sticking to the viewport. */
+  overflow: clip;
+}
+
+.player__card-header {
+  background-image: var(--gradient-brand);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.player__module {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.player__title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.player__body {
+  padding: 1.5rem;
+}
+
+@container (min-width: 640px) {
+  .player__body {
+    padding: 2rem;
+  }
+}
+
+.player__footer {
+  /* Previous and Continue stay in view on a long step. */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--gray-50);
+}
+
+.player__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.player__stack--center {
+  align-items: center;
+  text-align: center;
+}
+
+.player__lead {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.player__hint {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-muted-foreground);
+}
+
+/* Case: the colleague's message */
+
+.player__message {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--color-foreground);
+  background: var(--gradient-brand-bg);
+}
+
+.player__avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--color-foreground);
+  border-radius: 9999px;
+  background-image: var(--gradient-brand);
+  font-weight: 700;
+}
+
+.player__message-name {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.player__message-role {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+}
+
+.player__message-text {
+  line-height: 1.625;
+}
+
+/* Diagram: browser → server → database */
+
+.player__diagram {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.player__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 2px solid var(--color-foreground);
+  box-shadow: var(--shadow-rect);
+  text-align: center;
+}
+
+.player__node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.25rem;
+  border: 2px solid var(--color-foreground);
+  background-image: var(--gradient-brand);
+}
+
+.player__node-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.player__node-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.player__node-detail {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-muted-foreground);
+}
+
+.player__node-arrow {
+  position: absolute;
+  bottom: -1.375rem;
+  left: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+@container (min-width: 640px) {
+  .player__diagram {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .player__node-arrow {
+    bottom: auto;
+    top: 50%;
+    left: auto;
+    right: -1.375rem;
+    transform: translateY(-50%);
+  }
+}
+
+/* Tasks */
+
+.player__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.player__task {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+}
+
+.player__task-box {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.125rem;
+  border: 2px solid var(--color-foreground);
+}
+
+.player__task--ticked .player__task-box {
+  background-image: var(--gradient-brand);
+}
+
+.player__task-box svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.player__task--ticked .player__task-text {
+  text-decoration: line-through;
+  color: var(--color-muted-foreground);
+}
+
+/* Quiz */
+
+.player__question {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.player__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.player__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 2px solid var(--gray-300);
+  background: var(--color-white);
+  transition:
+    border-color 200ms,
+    background-color 200ms;
+}
+
+.player__option:not(:disabled):hover {
+  border-color: var(--gray-500);
+  background: var(--gray-50);
+}
+
+.player__option svg {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke-width: 3;
+}
+
+.player__option--selected,
+.player__option--selected:not(:disabled):hover,
+.player__option--answer {
+  border-color: #8b5cf6;
+  background: hsl(245 100% 97%);
+  color: #6d28d9;
+}
+
+.player__option--right {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.player__option--wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.player__feedback {
+  padding: 1.5rem;
+  border: 2px solid #bbf7d0;
+  background: #f0fdf4;
+  line-height: 1.625;
+}
+
+.player__feedback--retry {
+  border-color: #fed7aa;
+  background: #fff7ed;
+}
+
+.player__feedback-title {
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #15803d;
+}
+
+.player__feedback--retry .player__feedback-title {
+  color: #c2410c;
+}
+
+.player__feedback-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* Agent and reflection */
+
+.player__field-label {
+  font-weight: 600;
+  margin-bottom: -1rem;
+}
+
+.player__textarea {
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border: 2px solid var(--color-foreground);
+  resize: vertical;
+}
+
+.player__textarea--tall {
+  min-height: 7.5rem;
+}
+
+.player__textarea:focus {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.player__agent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid var(--color-foreground);
+  background: var(--gray-50);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  animation: fade-in-up 0.4s ease-out;
+}
+
+.player__agent-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.player__agent-name svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.player__agent-note {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+}
+
+.player__icon-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 5rem;
+  height: 5rem;
+  background-image: var(--gradient-brand);
+}
+
+.player__icon-tile svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* End */
+
+.player__done {
+  width: 4rem;
+  height: 4rem;
+  color: var(--color-check);
+}
+
+.player__monday {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--color-foreground);
+  background: var(--gradient-brand-bg);
+}
+
+.player__monday-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.player__monday-text {
+  font-weight: 600;
+}
+
+.player__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Phone: the player fills the screen, and only the stage scrolls. */
+
+.player--phone {
+  display: flex;
+  flex-direction: column;
+}
+
+.player--phone .player__header {
+  flex: none;
+}
+
+.player--phone .player__bar {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.player--phone .player__count {
+  font-size: 0.75rem;
+}
+
+.player--phone .player__stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* No bottom padding: the sticky footer would stop short of the screen's edge. */
+  padding: 1rem 0.75rem 0;
+}
+
+.player--phone .player__card-header {
+  padding: 1rem;
+}
+
+.player--phone .player__module {
+  font-size: 0.625rem;
+}
+
+.player--phone .player__title {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+.player--phone .player__body {
+  padding: 1rem;
+}
+
+.player--phone .player__footer {
+  /* Extra room at the bottom clears the home indicator. */
+  padding: 0.75rem 1rem 1.5rem;
+}
+
+.player--phone .player__footer .button {
+  height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+.player--phone .player__stack {
+  gap: 1rem;
+}
+
+.player--phone .player__lead,
+.player--phone .player__question {
+  font-size: 0.9375rem;
+  line-height: 1.4rem;
+}
+
+.player--phone .player__message,
+.player--phone .player__message-text,
+.player--phone .player__task,
+.player--phone .player__option,
+.player--phone .player__feedback {
+  font-size: 0.875rem;
+}
+
+.player--phone .player__option {
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.player--phone .player__feedback {
+  padding: 1rem;
+}
+
+.player--phone .player__node {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.player--phone .player__node-icon {
+  grid-row: span 2;
+  margin: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+}

@@ -22,7 +22,7 @@ export const Button = ({
 
 /**
  * A link styled as a button. Site paths ("/pricing") route inside the site;
- * absolute URLs (the Little Parrot app) open as plain links.
+ * absolute URLs (the app) open as plain links.
  */
 export const ButtonLink = ({
   to,
