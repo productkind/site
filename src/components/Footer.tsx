@@ -178,7 +178,7 @@ export const Footer = () => (
           ))}
         </div>
         <p className="footer__muted footer__small">
-          © 2026 productkind. Built with care for busy builders everywhere.
+          © 2027 productkind. Built with care for busy builders everywhere.
         </p>
       </div>
     </div>
